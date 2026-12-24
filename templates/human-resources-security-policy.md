@@ -21,7 +21,7 @@ People are the control that every other control depends on. This policy sets wha
 
 ## 2. Scope
 
-This policy applies to every employee, contractor, intern, temporary worker and agency staff member engaged by {{company}} (together, "personnel") who receives a {{company}} account, a company device or access to any system that stores or processes {{product}} data. It covers screening, onboarding, training, role changes, discipline and offboarding, regardless of location; {{company}} currently operates on a {{work_model}} basis with a headcount in the {{headcount}} band. Where local employment law is more protective than this policy, it prevails and the difference is recorded under Section 6.
+This policy applies to every employee, contractor, intern, temporary worker and agency staff member engaged by {{company}} (together, "personnel") who receives a {{company}} account, a company device or access to any system that stores or processes {{product}} data. It covers screening, onboarding, training, role changes, discipline and offboarding, regardless of location; the current work model of {{company}} is {{work_model}}, with a headcount in the {{headcount}} band. Where local employment law is more protective than this policy, it prevails and the difference is recorded under Section 6.
 
 ## 3. Roles and Responsibilities
 

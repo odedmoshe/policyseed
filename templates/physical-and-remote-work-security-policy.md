@@ -17,7 +17,7 @@ Most of {{company}}'s information lives in cloud services, but it is read and wr
 
 ## 2. Scope
 
-This policy applies to all {{company}} personnel and to every location where {{company}} equipment or information is used: company offices, home offices, coworking and client spaces, and any location visited while traveling. It covers premises, devices, paper, home and office networks, public places, disposal, and {{company}}'s reliance on {{cloud}} for the physical security of the data centers that host {{product}}. {{company}} operates as a {{work_model}} organization. Device configuration is covered by the Endpoint and Workstation Security Policy.
+This policy applies to all {{company}} personnel and to every location where {{company}} equipment or information is used: company offices, home offices, coworking and client spaces, and any location visited while traveling. It covers premises, devices, paper, home and office networks, public places, disposal, and {{company}}'s reliance on {{cloud}} for the physical security of the data centers that host {{product}}. The work model of {{company}} is {{work_model}}. Device configuration is covered by the Endpoint and Workstation Security Policy.
 
 ## 3. Roles and Responsibilities
 
