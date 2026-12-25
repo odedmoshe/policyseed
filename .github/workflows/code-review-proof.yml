@@ -1,0 +1,196 @@
+# Code review proof: how many changes were approved by a second person, as a link for a customer.
+#
+# A customer asks: "Is every code change reviewed by somebody else?" This job counts it in your repository and
+# gives you a link with the result. The customer opens the link and needs no access to your code.
+#
+# Call it from a workflow of your own. https://policyseed.io/code-review-proof writes that file for you, and
+# docs/code-review-proof.md explains it. Use a full commit id after the @, not a branch: then this file cannot
+# change under you, and policyseed.io accepts only the versions it knows.
+#
+# What it reads:  the list of commits on one branch, their pull requests and approvals, and the rule for merging
+#                 into that branch. It never checks out or opens your code, and it uses no other action.
+# What it sends:  to policyseed.io only: the numbers, the names of the branch and the default branch, the dates,
+#                 and the token that GitHub signs for this run. The token names the repository, this file and who
+#                 started the run. No titles, no code, no names of reviewers.
+# Why a customer can believe it: GitHub's signature says which file ran, in which repository, and that it ran on
+#                 GitHub's own machine. The token is made for the hash of the numbers, so they cannot be changed
+#                 on the way.
+name: Code review proof
+
+on:
+  workflow_call:
+    inputs:
+      days:
+        description: How many days to look back, 7 to 366.
+        type: number
+        default: 90
+      branch:
+        description: The branch that your releases come from. Empty means the default branch.
+        type: string
+        default: ""
+      hide-repository:
+        description: Show the customer the organization, but not the name of the repository.
+        type: boolean
+        default: false
+    outputs:
+      url:
+        description: The link for the customer.
+        value: ${{ jobs.proof.outputs.url }}
+
+permissions: {}
+
+jobs:
+  proof:
+    name: Count reviewed changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    outputs:
+      url: ${{ steps.proof.outputs.url }}
+    steps:
+      - name: Count and send the numbers
+        id: proof
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DAYS: ${{ inputs.days }}
+          BRANCH: ${{ inputs.branch }}
+          HIDE: ${{ inputs.hide-repository }}
+        shell: node {0}
+        run: |
+          const { createHash } = require("node:crypto");
+          const { appendFileSync } = require("node:fs");
+
+          const SITE = "https://policyseed.io";
+          const PAGE = 100;
+          const MOST = 10000;
+          const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY, GITHUB_OUTPUT, RUNNER_ENVIRONMENT, ACTIONS_ID_TOKEN_REQUEST_URL, ACTIONS_ID_TOKEN_REQUEST_TOKEN } = process.env;
+
+          const QUERY = `query ($owner: String!, $name: String!, $branch: String!, $since: GitTimestamp!, $after: String) {
+            repository(owner: $owner, name: $name) {
+              ref(qualifiedName: $branch) {
+                target {
+                  ... on Commit {
+                    history(first: ${PAGE}, since: $since, after: $after) {
+                      pageInfo { hasNextPage endCursor }
+                      nodes {
+                        oid
+                        associatedPullRequests(first: 5) {
+                          nodes {
+                            number merged mergedAt headRefOid
+                            baseRepository { nameWithOwner }
+                            author { login }
+                            latestOpinionatedReviews(first: 30, writersOnly: true) {
+                              nodes { state submittedAt author { __typename login } commit { oid } }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }`;
+
+          // The approvals that GitHub itself asks for before a merge: from rulesets, and from a branch protection rule.
+          const RULES = `query ($owner: String!, $name: String!, $branch: String!) {
+            repository(owner: $owner, name: $name) {
+              ref(qualifiedName: $branch) {
+                refUpdateRule { requiredApprovingReviewCount }
+                rules(first: 100) { nodes { parameters { ... on PullRequestParameters { requiredApprovingReviewCount } } } }
+              }
+            }
+          }`;
+
+          async function ask(query, variables) {
+            for (let attempt = 1; ; attempt++) {
+              const res = await fetch("https://api.github.com/graphql", {
+                method: "POST",
+                headers: { authorization: `Bearer ${GITHUB_TOKEN}`, "content-type": "application/json", "user-agent": "policyseed-code-review-proof" },
+                body: JSON.stringify({ query, variables }),
+              });
+              const body = await res.json().catch(() => null);
+              if (res.ok && body && !body.errors) return body.data.repository;
+              if (attempt === 3 || (res.status < 500 && res.status !== 429)) throw new Error(`GitHub did not answer the question (${res.status}): ${(body && body.errors ? body.errors.map((e) => e.message).join("; ") : "").slice(0, 300)}`);
+              await new Promise((done) => setTimeout(done, attempt * 5000));
+            }
+          }
+
+          /** An approval counts when a person with write access, who did not open the pull request, gave it before the merge and did not take it back. */
+          function approvals(pull) {
+            return pull.latestOpinionatedReviews.nodes.filter(
+              (r) => r && r.state === "APPROVED" && r.author && r.author.__typename === "User" && (!pull.author || r.author.login !== pull.author.login) && r.submittedAt <= pull.mergedAt,
+            );
+          }
+
+          /** How many approvals GitHub asks for before a merge into the branch; null when this job can see no such rule. */
+          async function required(owner, name, branch) {
+            try {
+              const { ref } = await ask(RULES, { owner, name, branch: `refs/heads/${branch}` });
+              const asked = [ref.refUpdateRule, ...ref.rules.nodes.map((rule) => rule && rule.parameters)].map((rule) => rule && rule.requiredApprovingReviewCount).filter(Number.isInteger);
+              return asked.length ? Math.max(...asked) : null;
+            } catch (e) {
+              console.log(`The rule for merging could not be read: ${e.message}`);
+              return null;
+            }
+          }
+
+          async function count(owner, name, branch, since) {
+            const pulls = new Map();
+            let direct = 0;
+            let read = 0;
+            for (let after = null; ; ) {
+              const repository = await ask(QUERY, { owner, name, branch: `refs/heads/${branch}`, since: since.toISOString(), after });
+              if (!repository || !repository.ref) throw new Error(`There is no branch "${branch}" in ${GITHUB_REPOSITORY}.`);
+              const { nodes, pageInfo } = repository.ref.target.history;
+              for (const commit of nodes) {
+                const pull = commit.associatedPullRequests.nodes.find((p) => p.merged && p.baseRepository && p.baseRepository.nameWithOwner === GITHUB_REPOSITORY);
+                if (pull) pulls.set(pull.number, pull);
+                else direct++;
+              }
+              read += nodes.length;
+              if (!pageInfo.hasNextPage) break;
+              if (read >= MOST) throw new Error(`More than ${MOST} commits in this time. Choose fewer days.`);
+              after = pageInfo.endCursor;
+            }
+            const given = [...pulls.values()].map((pull) => ({ pull, by: approvals(pull) })).filter(({ by }) => by.length);
+            return { pulls: pulls.size, approved: given.length, final: given.filter(({ pull, by }) => by.some((r) => r.commit && r.commit.oid === pull.headRefOid)).length, direct };
+          }
+
+          async function main() {
+            const days = Number(process.env.DAYS);
+            if (!Number.isInteger(days) || days < 7 || days > 366) throw new Error("days must be a whole number from 7 to 366.");
+            if (RUNNER_ENVIRONMENT !== "github-hosted") throw new Error("This has to run on a machine of GitHub (runs-on: ubuntu-latest), not on one of your own. Otherwise the result would prove nothing.");
+            if (!ACTIONS_ID_TOKEN_REQUEST_URL) throw new Error("The calling job needs the permission \"id-token: write\".");
+
+            const [owner, name] = GITHUB_REPOSITORY.split("/");
+            const until = new Date();
+            const since = new Date(until.getTime() - days * 86400000);
+            const { defaultBranchRef } = await ask("query ($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { defaultBranchRef { name } } }", { owner, name });
+            const main = defaultBranchRef ? defaultBranchRef.name : "";
+            const branch = process.env.BRANCH || main;
+            const numbers = await count(owner, name, branch, since);
+            const result = JSON.stringify({ v: 1, branch, main, since: since.toISOString(), until: until.toISOString(), ...numbers, required: await required(owner, name, branch), hide: process.env.HIDE === "true" });
+            console.log(`Counted: ${result}`);
+
+            const audience = `${SITE}/code-review-proof#${createHash("sha256").update(result).digest("hex")}`;
+            const signed = await fetch(`${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${encodeURIComponent(audience)}`, { headers: { authorization: `Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}` } });
+            if (!signed.ok) throw new Error(`GitHub gave no signed token (${signed.status}).`);
+            const { value: token } = await signed.json();
+            console.log(`::add-mask::${token}`);
+
+            const res = await fetch(`${SITE}/api/code-review-proof`, { method: "POST", headers: { "content-type": "application/json", "user-agent": "policyseed-code-review-proof" }, body: JSON.stringify({ result, token }) });
+            const answer = await res.json().catch(() => ({}));
+            if (!res.ok || !answer.url) throw new Error(`policyseed.io made no link (${res.status}): ${answer.error || "try again later"}`);
+            console.log(answer.text);
+            appendFileSync(GITHUB_OUTPUT, `url=${answer.url}\n`);
+            appendFileSync(GITHUB_STEP_SUMMARY, `## Code review proof\n\n${answer.text}\n`);
+          }
+
+          main().catch((e) => {
+            console.log(`::error::${String(e.message || e).replace(/\r?\n/g, " ")}`);
+            process.exitCode = 1;
+          });

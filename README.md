@@ -144,6 +144,13 @@ instead of quietly rotting. [`.github/workflows/policy-review.yml`](./.github/wo
 is a complete weekly workflow to copy; inputs and outputs are in
 [docs/github-action.md](./docs/github-action.md).
 
+## Show a customer that code is reviewed
+
+A separate reusable workflow counts in your own GitHub how many merged pull requests a second person approved, and
+gives you a signed link for the customer, who needs no access to your code. Get the file at
+[policyseed.io/code-review-proof](https://policyseed.io/code-review-proof); how it counts and what it sends is in
+[docs/code-review-proof.md](./docs/code-review-proof.md).
+
 ## Use it from an AI assistant (MCP)
 
 `policyseed mcp` starts a [Model Context Protocol](https://modelcontextprotocol.io) server, so
