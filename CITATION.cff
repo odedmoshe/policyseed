@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use the data in the data folder, please cite it like this."
+type: dataset
+title: "Open data on vendor security"
+abstract: >-
+  What software companies promise, what large buyers demand and what the law asks for, read from public documents:
+  data processing agreements, supplier requirements, SOC 2 statements, subprocessor lists and state privacy laws.
+authors:
+  - family-names: "Moshe"
+    given-names: "Oded"
+    affiliation: "Policyseed"
+date-released: "2026-12-26"
+version: "2026-12"
+license: CC-BY-4.0
+url: "https://policyseed.io/vendor-security-statistics"
+repository-code: "https://github.com/odedmoshe/policyseed"
+keywords:
+  - vendor security
+  - third-party risk
+  - data processing agreement
+  - breach notification
+  - subprocessors
+  - SOC 2
