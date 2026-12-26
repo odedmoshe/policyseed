@@ -1,7 +1,13 @@
 # Cuts a release from master: runs the tests, creates the vX.Y.Z tag and moves the major tag
 # (v1) that `uses: odedmoshe/policyseed@v1` resolves, publishes the GitHub release with the notes
-# in docs/releases/vX.Y.Z.md, and publishes to npm when the NPM_TOKEN repository secret is set.
-# Every step is idempotent: re-run it after adding NPM_TOKEN and only the npm publish happens.
+# in docs/releases/vX.Y.Z.md, and publishes to npm.
+#
+# npm accepts the publish because this file is the package's trusted publisher (npmjs.com, package
+# policyseed, Settings, Trusted publishing): GitHub gives the job a short-lived identity token, and
+# no npm token is stored anywhere. That needs `id-token: write` below and npm 11.5.1 or later, and
+# renaming this file breaks it until the name is changed on npmjs.com too.
+#
+# Every step is idempotent: re-run it for a version whose npm publish failed and only that happens.
 #
 # Listing the Action on the GitHub Marketplace is a one-time manual step in the web UI (edit the
 # release, tick "Publish this Action to the GitHub Marketplace"), because it needs the owner to
@@ -97,16 +103,13 @@ jobs:
 
       - name: Publish to npm
         shell: bash
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "::notice::NPM_TOKEN repository secret is not set; skipped npm publish. Add it and re-run this workflow."
-            exit 0
-          fi
           if npm view "policyseed@$VERSION" version >/dev/null 2>&1; then
             echo "policyseed@$VERSION is already on npm"
             exit 0
           fi
+          # Node 22 brings npm 10, which cannot use a trusted publisher.
+          npm install --global npm@11
+          npm --version
           npm publish --provenance --access public
