@@ -1,0 +1,104 @@
+# Publishes server.json, the entry of this package's MCP server, in the official MCP Registry
+# (https://registry.modelcontextprotocol.io), which other directories copy.
+#
+# Runs after a successful run of the Release workflow, or by hand. GitHub proves to the registry that
+# this repository belongs to odedmoshe (an identity token, OIDC), so there is no secret.
+#
+# A version that the registry has cannot be changed. For a new one, raise "version" in package.json and
+# both versions in server.json together, then release. Re-running for a version that is there does nothing.
+name: MCP Registry
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare the versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_REF_NAME" = "master" ] || { echo "::error::run this from master"; exit 1; }
+          pkg="$(jq -r .version package.json)"
+          entry="$(jq -r .version server.json)"
+          npm_version="$(jq -r '.packages[0].version' server.json)"
+          [ "$pkg" = "$entry" ] && [ "$pkg" = "$npm_version" ] || {
+            echo "::error::package.json has $pkg, server.json has $entry and $npm_version for the npm package"
+            exit 1
+          }
+
+      - name: See whether this version is published already
+        id: registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="$(jq -r '.name | @uri' server.json)"
+          version="$(jq -r '.version | @uri' server.json)"
+          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            "https://registry.modelcontextprotocol.io/v0.1/servers/${name}/versions/${version}")"
+          echo "The registry answered ${status} for version ${version}."
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+
+      # The registry reads "mcpName" from the package on npm, so the package has to be there first.
+      - name: Check that npm has the package
+        if: steps.registry.outputs.status != '200'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version package.json)"
+          for attempt in 1 2 3 4 5 6; do
+            found="$(npm view "policyseed@$version" mcpName 2>/dev/null || true)"
+            [ "$found" = "$(jq -r .name server.json)" ] && exit 0
+            [ "$attempt" = 6 ] || sleep 10
+          done
+          echo "::error::npm does not have policyseed@$version with the mcpName of server.json"
+          exit 1
+
+      - name: Install cosign
+        if: steps.registry.outputs.status != '200'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      # As https://modelcontextprotocol.io/registry/github-actions shows it: a fixed version, checked against
+      # the signature of the registry's own release workflow before anything runs.
+      - name: Download and verify mcp-publisher
+        if: steps.registry.outputs.status != '200'
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$RUNNER_TEMP/$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$RUNNER_TEMP/$archive"
+          tar xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" mcp-publisher
+
+      - name: Publish
+        if: steps.registry.outputs.status != '200'
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish
