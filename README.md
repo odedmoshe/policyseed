@@ -1,6 +1,6 @@
 # policyseed
 
-[![npm](https://img.shields.io/npm/v/policyseed)](https://www.npmjs.com/package/policyseed) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.odedmoshe%2Fpolicyseed-informational)](https://registry.modelcontextprotocol.io/v0/servers?search=policyseed)
+[![npm](https://img.shields.io/npm/v/policyseed)](https://www.npmjs.com/package/policyseed) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.odedmoshe%2Fpolicyseed-informational)](https://registry.modelcontextprotocol.io/v0/servers?search=policyseed) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25666379.svg)](https://doi.org/10.5281/zenodo.25666379)
 
 Free, offline SOC 2 policy generator. `policyseed` renders 22 governance policy documents
 from a single YAML intake file, using a small template engine and zero runtime dependencies.
@@ -178,7 +178,8 @@ project).
 The folder [`data`](./data) has what 71 software companies promise in their data processing agreements, what 36
 organizations ask of their suppliers, what 161 vendors say about their SOC 2 reports, the suppliers behind 111 vendors
 and the contract rules of 23 state privacy laws, with the address of every document. It is under CC BY 4.0. The
-[README there](./data/README.md) says how the data was made and what it cannot show.
+[README there](./data/README.md) says how the data was made, what it cannot show and how to cite it. The DOI
+[10.5281/zenodo.25666379](https://doi.org/10.5281/zenodo.25666379) leads to the newest copy.
 
 ## Collecting audit evidence
 

@@ -15,7 +15,8 @@ document has the address of that document and, in most files, the words it was r
 | `vendor-security-statistics.csv`, `.json` | Fourteen questions, each with a count from the files above | 2026-12-24 | [Statistics](https://policyseed.io/vendor-security-statistics) |
 
 The pages have the current version. The files here are a copy with a date, so that a citation keeps pointing to the same
-numbers.
+numbers. Zenodo stores each copy: DOI [10.5281/zenodo.25666380](https://doi.org/10.5281/zenodo.25666380) is the one of
+December 2026, and [10.5281/zenodo.25666379](https://doi.org/10.5281/zenodo.25666379) leads to the newest one.
 
 ## How the data was made
 
@@ -36,7 +37,8 @@ The compilation is under [Creative Commons Attribution 4.0](https://creativecomm
 anything, name the source and link to it. The quoted sentences belong to the companies, organizations and legislatures
 that wrote them. The rest of this repository stays under Apache-2.0.
 
-> Moshe, O. (2026). *Open data on vendor security* [Data set]. Policyseed. https://policyseed.io/vendor-security-statistics
+> Moshe, O. (2026). *Policyseed: open data on vendor security, and SOC 2 policy templates*
+> (data-2026-12) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25666380
 
 A mistake, or a company that changed its terms? [Open an issue](https://github.com/odedmoshe/policyseed/issues) with a
 link to the document.
