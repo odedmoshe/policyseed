@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use the data in the data folder, please cite it like this."
 type: dataset
-title: "Open data on vendor security"
+title: "Policyseed: open data on vendor security, and SOC 2 policy templates"
 abstract: >-
   What software companies promise, what large buyers demand and what the law asks for, read from public documents:
   data processing agreements, supplier requirements, SOC 2 statements, subprocessor lists and state privacy laws.
@@ -10,7 +10,15 @@ authors:
     given-names: "Oded"
     affiliation: "Policyseed"
 date-released: "2026-12-26"
-version: "2026-12"
+version: "data-2026-12"
+doi: "10.5281/zenodo.25666380"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25666380"
+    description: "The copy of December 2026"
+  - type: doi
+    value: "10.5281/zenodo.25666379"
+    description: "All copies; leads to the newest one"
 license: CC-BY-4.0
 url: "https://policyseed.io/vendor-security-statistics"
 repository-code: "https://github.com/odedmoshe/policyseed"
