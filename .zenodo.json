@@ -1,0 +1,41 @@
+{
+  "title": "Policyseed: open data on vendor security, and SOC 2 policy templates",
+  "upload_type": "dataset",
+  "description": "<p>Twelve files on what software companies promise, what large buyers demand and what the law asks for, read from public documents in 2026: the terms of 71 public data processing agreements, the security requirements that 36 organizations publish for their suppliers, what 161 software vendors say about their SOC 2 reports, the suppliers behind 111 vendors from their public subprocessor lists, the contract rules in the privacy laws of 23 US states, and a calendar of rules with their sources. Values carry the address of the document and, in most files, the words they were read from. The sample is not random; the README in the data folder describes how the data was made and its limits.</p><p>The archive holds the whole repository. The files in the folder <code>data</code> are under CC BY 4.0. The policy templates and the code are under Apache-2.0. Quoted sentences belong to the organizations that wrote them.</p>",
+  "creators": [
+    {
+      "name": "Moshe, Oded",
+      "affiliation": "Policyseed"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "vendor security",
+    "third-party risk",
+    "data processing agreement",
+    "breach notification",
+    "subprocessors",
+    "SOC 2",
+    "supplier security requirements",
+    "US state privacy laws"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://policyseed.io/vendor-security-statistics",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://policyseed.io/dpa-benchmark",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://policyseed.io/supplier-requirements-benchmark",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-other"
+    }
+  ]
+}

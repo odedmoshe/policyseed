@@ -173,6 +173,13 @@ how: interview for the intake, render with the CLI or the MCP tools, then report
 To install it for Claude Code, copy the folder into `~/.claude/skills/` (or `.claude/skills/` in a
 project).
 
+## Open data on vendor security
+
+The folder [`data`](./data) has what 71 software companies promise in their data processing agreements, what 36
+organizations ask of their suppliers, what 161 vendors say about their SOC 2 reports, the suppliers behind 111 vendors
+and the contract rules of 23 state privacy laws, with the address of every document. It is under CC BY 4.0. The
+[README there](./data/README.md) says how the data was made and what it cannot show.
+
 ## Collecting audit evidence
 
 Auditors ask for proof that controls are configured: branch protection, MFA, encryption at rest,
@@ -332,4 +339,5 @@ you're adding a new intake field, update `lib/context.js` (`DEFAULT_INTAKE`,
 
 ## License
 
-Apache License 2.0 — see [LICENSE](./LICENSE). Copyright the policyseed contributors.
+Apache License 2.0 — see [LICENSE](./LICENSE). Copyright the policyseed contributors. The files in [`data`](./data)
+are under Creative Commons Attribution 4.0 instead.

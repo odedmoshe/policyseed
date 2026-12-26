@@ -1,0 +1,162 @@
+﻿Vendor,Category,SOC 2 report named,Where,Read on,Public data processing agreement,Incident notice in it
+1Password,Identity,Type II,https://1password.com/soc,2026-09-28,https://1password.com/files/legal/agilebits-dpa-012026.pdf,72 hours
+Airbyte,Data,Type II,https://docs.airbyte.com/platform/operating-airbyte/security,2026-12-24,,
+Airtable,Collaboration,Type II,https://www.airtable.com/company/trust-and-security,2026-12-24,https://www.airtable.com/company/dpa,72 hours
+Aiven,Database,Type II,https://aiven.io/security-compliance,2026-12-24,https://aiven.io/dpa,no number
+Algolia,Search,Type II,https://trust.algolia.com,2026-12-24,,
+Amplitude,Analytics,Type II,https://amplitude.com/security-and-privacy,2026-12-24,https://amplitude.com/dpa,48 hours
+Anthropic,AI,Type II,https://trust.anthropic.com/,2026-09-28,https://www.anthropic.com/legal/data-processing-addendum,48 hours
+Asana,Collaboration,Type II,https://asana.com/trust,2026-12-24,https://asana.com/terms/data-processing,no number
+AssemblyAI,AI,Type II,https://www.assemblyai.com/security,2026-12-24,,
+Atlassian (Jira/Confluence),Collaboration,Type II,https://www.atlassian.com/trust/compliance/resources/soc2,2026-09-28,https://www.atlassian.com/legal/data-processing-addendum,72 hours
+Attio,CRM,Type I,https://trust.attio.com,2026-12-24,,
+Auth0,Identity,Type II,https://auth0.com/docs/secure/data-privacy-and-compliance,2026-11-26,,
+AWS,Cloud,type not named,https://aws.amazon.com/artifact/,2026-09-28,https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf,no number
+Axiom,Observability,Type II,https://axiom.co/security,2026-12-24,,
+BambooHR,HR and payroll,Type II,https://trust.bamboohr.com,2026-12-24,,
+Better Stack,Observability,Type II,https://betterstack.com/security,2026-12-24,,
+Bitwarden,Security,Type II,https://bitwarden.com/compliance/,2026-12-24,,
+Brex,Finance,Type II,https://www.brex.com/trust,2026-12-24,,
+BrowserStack,Code,Type II,https://www.browserstack.com/security,2026-12-24,,
+Bubble,Website,type not named,https://trust.bubble.io,2026-12-24,,
+Buildkite,Code,Type II,https://buildkite.com/about/security/,2026-12-24,,
+Cal.com,Scheduling,Type II,https://cal.com/security,2026-12-24,https://cal.com/dpa,no number
+Calendly,Scheduling,Type II,https://calendly.com/security,2026-12-24,https://calendly.com/legal/data-processing-addendum,no number
+Checkly,Observability,Type II,https://www.checklyhq.com/security/,2026-12-24,,
+CircleCI,Code,Type II,https://circleci.com/security/,2026-12-24,,
+Clerk,Identity,Type II,https://clerk.com/security,2026-12-02,https://clerk.com/legal/dpa,no number
+ClickHouse,Database,Type II,https://clickhouse.com/docs/products/cloud/reference/security/compliance-overview,2026-12-24,,
+ClickUp,Collaboration,Type II,https://clickup.com/security,2026-12-24,https://clickup.com/terms/dpa,no number
+Close,Sales,Type II,https://close.com/security,2026-12-24,,
+Cloudflare,Hosting,Type II,https://www.cloudflare.com/trust-hub/compliance-resources/soc-2/,2026-09-28,https://www.cloudflare.com/cloudflare-customer-dpa/,no number
+Cloudinary,Website,Type II,https://cloudinary.com/trust,2026-12-24,,
+Cockroach Labs,Database,Type II,https://docs.cockroachlabs.com/docs/cockroachcloud/compliance,2026-12-24,,
+"Cognition (Devin, Windsurf)",Code,Type II,https://docs.devin.ai/admin/security,2026-12-24,,
+Cohere,AI,Type II,https://cohere.com/security,2026-12-24,,
+Confluent,Data,Type II,https://www.confluent.io/trust-and-security/,2026-12-24,,
+Contentsquare (Hotjar),Analytics,,,,https://contentsquare.com/privacy-center/data-processing-agreement/,no number
+Convex,Database,Type II,https://www.convex.dev/security,2026-12-24,,
+CookieYes,Website,,,,https://www.cookieyes.com/dpa/,72 hours
+CrowdStrike,Security,Type II,https://www.crowdstrike.com/en-us/why-crowdstrike/crowdstrike-compliance-certification/,2026-12-24,,
+Cursor,Code,Type II,https://cursor.com/security,2026-12-24,,
+Customer.io,Marketing,Type II,https://customer.io/security,2026-12-24,https://customer.io/legal/dpa,no number
+Dashlane,Security,Type II,https://trust.dashlane.com,2026-12-24,,
+Databricks,Data,Type II,https://www.databricks.com/trust/compliance,2026-12-24,,
+Datadog,Observability,Type II,https://trust.datadoghq.com/,2026-09-28,https://www.datadoghq.com/legal/data-processing-addendum/,no number
+dbt Labs,Data,Type II,https://trust.getdbt.com,2026-12-24,,
+Deel,HR and payroll,Type II,https://trust.deel.com,2026-12-24,,
+DigitalOcean,Cloud,Type II,https://www.digitalocean.com/trust/certification-reports,2026-12-24,https://www.digitalocean.com/legal/data-processing-agreement,no number
+Docker,Code,Type II,https://www.docker.com/trust/compliance/,2026-12-24,,
+Docusign,Documents,Type II,https://www.docusign.com/trust/compliance,2026-12-24,https://www.docusign.com/legal/terms-and-conditions/data-protection-attachment,no number
+Doppler,Security,type not named,https://www.doppler.com/security,2026-12-24,,
+Dropbox,Collaboration,type not named,https://www.dropbox.com/business/trust/compliance/certifications-compliance,2026-12-24,,
+Elastic,Search,type not named,https://www.elastic.co/trust,2026-12-24,,
+ElevenLabs,AI,Type II,https://compliance.elevenlabs.io,2026-12-24,,
+Fathom Analytics,Analytics,,,,https://usefathom.com/legal/dpa,no number
+Fireflies.ai,AI,Type II,https://fireflies.ai/security,2026-12-24,,
+Fireworks AI,AI,Type II,https://docs.fireworks.ai/guides/security_compliance/data_security,2026-12-24,,
+Fivetran,Data,type not named,https://www.fivetran.com/security,2026-12-24,,
+Fly.io,Hosting,Type II,https://fly.io/security/,2026-12-24,,
+Framer,Website,Type II,https://www.framer.com/legal/security,2026-12-24,https://www.framer.com/legal/data-processing-addendum/,72 hours
+Freshworks,Support,,,,https://www.freshworks.com/data-processing-addendum/,no number
+Front,Support,Type II,https://front.com/security,2026-12-24,,
+GitHub,Code,Type II,https://docs.github.com/en/enterprise-cloud@latest/admin/overview/accessing-compliance-reports-for-your-enterprise,2026-09-28,,
+GitLab,Code,Type II,https://trust.gitlab.com/,2026-09-28,,
+Gong,Sales,Type II,https://www.gong.io/platform/trust,2026-12-24,https://www.gong.io/legal/data-processing-addendum,no number
+Google Cloud,Cloud,Type II,https://cloud.google.com/security/compliance/compliance-reports-manager,2026-09-28,https://cloud.google.com/terms/data-processing-addendum,no number
+Google Workspace,Collaboration,Type II,https://cloud.google.com/security/compliance/compliance-reports-manager,2026-09-28,https://cloud.google.com/terms/data-processing-addendum,no number
+Grafana Labs,Observability,Type II,https://grafana.com/legal/security-compliance/,2026-12-24,,
+Grammarly,Collaboration,Type II,https://www.grammarly.com/compliance,2026-12-24,,
+Granola,AI,Type II,https://www.granola.ai/security,2026-12-24,,
+Groq,AI,Type II,https://trust.groq.com,2026-12-24,,
+Help Scout,Support,Type II,https://www.helpscout.com/company/legal/security/,2026-12-24,https://www.helpscout.com/company/legal/dpa/,no number
+Heroku,Hosting,type not named,https://www.heroku.com/compliance,2026-09-28,https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf,no number
+Hex,Analytics,Type II,https://hex.tech/security/,2026-12-24,,
+Honeycomb,Observability,Type II,https://trust.honeycomb.io,2026-12-24,,
+HubSpot,CRM,Type II,https://trust.hubspot.com/,2026-09-28,https://legal.hubspot.com/dpa,72 hours
+Hugging Face,AI,Type II,https://huggingface.co/docs/hub/security,2026-12-24,,
+incident.io,Observability,Type II,https://incident.io/security,2026-12-24,,
+Inngest,Code,Type II,https://www.inngest.com/security,2026-12-24,,
+Intercom,Support,Type II,https://www.intercom.com/security,2026-12-24,https://www.intercom.com/legal/data-processing-agreement,no number
+Jamf,Device management,type not named,https://www.jamf.com/trust-center/compliance/,2026-12-24,,
+JumpCloud,Identity,Type II,https://jumpcloud.com/security,2026-12-02,https://jumpcloud.com/jumpcloud-customer-dpa-august-1-2024,72 hours
+Kinsta,Hosting,Type II,https://kinsta.com/wordpress-hosting/security/,2026-12-24,https://kinsta.com/legal/data-processing-addendum/,no number
+Klaviyo,Marketing,Type II,https://trust.klaviyo.com,2026-12-24,https://www.klaviyo.com/legal/data-processing-agreement,no number
+Knock,Email,Type II,https://trust.knock.app,2026-12-24,,
+LangChain (LangSmith),AI,Type II,https://trust.langchain.com,2026-12-24,,
+LastPass,Security,Type II,https://www.lastpass.com/trust-center,2026-12-24,,
+LaunchDarkly,Code,Type II,https://launchdarkly.com/security/,2026-12-24,https://launchdarkly.com/policies/data-processing-addendum/,72 hours
+Linear,Collaboration,Type II,https://trust.linear.app/,2026-09-28,https://linear.app/dpa,no number
+Loops,Email,Type II,https://trust.loops.so,2026-12-24,https://loops.so/dpa,no number
+Lovable,Code,Type II,https://lovable.dev/security,2026-12-24,,
+Mailchimp,Marketing,type not named,https://mailchimp.com/about/security/,2026-12-24,https://mailchimp.com/legal/data-processing-addendum/,no number
+Mailgun,Email,Type II,https://trust.sinch.com,2026-12-24,,
+Metabase,Analytics,Type II,https://www.metabase.com/security,2026-12-24,,
+Microsoft 365,Collaboration,Type II,https://servicetrust.microsoft.com/viewpage/SOC,2026-09-28,https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA,72 hours
+Microsoft Azure,Cloud,Type II,https://servicetrust.microsoft.com/viewpage/SOC,2026-09-28,https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA,72 hours
+Miro,Collaboration,Type II,https://trust.miro.com,2026-12-24,,
+Mistral AI,AI,Type II,https://trust.mistral.ai,2026-12-24,,
+Mixpanel,Analytics,Type II,https://mixpanel.com/legal/security-overview/,2026-12-24,https://mixpanel.com/legal/dpa/,no number
+Modal,AI,Type II,https://modal.com/docs/guide/security,2026-12-24,,
+monday.com,Collaboration,Type II,https://monday.com/trustcenter,2026-12-24,https://monday.com/l/privacy/dpa/,no number
+MongoDB Atlas,Database,Type II,https://trust.mongodb.com/,2026-09-28,https://www.mongodb.com/legal/data-processing-agreement,no number
+Neon,Database,Type II,https://neon.com/docs/security/compliance,2026-12-24,,
+Netlify,Hosting,Type II,https://www.netlify.com/trust-center/,2026-11-26,,
+New Relic,Observability,type not named,https://docs.newrelic.com/docs/security/security-privacy/compliance/regulatory-audits-new-relic-services/,2026-12-24,https://newrelic.com/termsandconditions/dataprotection,no number
+Notion,Collaboration,Type II,https://trust.notion.com/,2026-09-28,,
+Okta,Identity,Type II,https://security.okta.com/,2026-12-02,https://www.okta.com/content/dam/okta-www/en_us/legal/trustandcompliance/Okta-customer-data-processing-addendeum.pdf,no number
+OpenAI,AI,Type II,https://trust.openai.com/,2026-09-28,https://openai.com/policies/data-processing-addendum/,no number
+Otter.ai,AI,Type II,https://otter.ai/privacy-security,2026-12-24,,
+Paddle,Payments,Type II,https://trust.paddle.com,2026-12-24,,
+PagerDuty,Observability,Type II,https://assurance.pagerduty.com/,2026-09-28,https://www.pagerduty.com/data-processing-addendum/,no number
+Perplexity,AI,Type II,https://www.perplexity.ai/hub/security,2026-12-24,,
+Pinecone,Database,Type II,https://www.pinecone.io/security/,2026-12-24,,
+Plaid,Payments,Type II,https://security.plaid.com,2026-12-24,,
+Plain,Support,Type II,https://trust.plain.com,2026-12-24,,
+PlanetScale,Database,Type II,https://planetscale.com/docs/security,2026-12-24,https://planetscale.com/legal/data-processing-addendum,no number
+Plausible Analytics,Analytics,,,,https://plausible.io/dpa,48 hours
+PostHog,Analytics,Type II,https://posthog.com/docs/privacy/soc2,2026-12-24,https://posthog.com/dpa,no number
+Postmark,Email,Type II,https://trust.activecampaign.com,2026-12-24,https://postmarkapp.com/dpa,no number
+Prisma,Database,Type II,https://www.prisma.io/legal/security-and-compliance,2026-12-24,,
+Pulumi,Code,Type II,https://www.pulumi.com/security/,2026-12-24,,
+Qdrant,Database,Type II,https://qdrant.tech/security/,2026-12-24,,
+Railway,Hosting,Type II,https://docs.railway.com/enterprise/compliance,2026-12-24,,
+Ramp,Finance,Type II,https://ramp.com/security,2026-12-24,,
+ReadMe,Code,Type II,https://trust.readme.com,2026-12-24,,
+Render,Hosting,Type II,https://render.com/docs/certifications-compliance,2026-12-24,https://render.com/dpa,no number
+Replit,Code,Type II,https://replit.com/security,2026-12-24,,
+Resend,Email,Type II,https://resend.com/security/soc-2,2026-12-24,https://resend.com/legal/dpa,no number
+Retool,Code,Type II,https://docs.retool.com/legal/security,2026-12-24,,
+Rippling,HR and payroll,type not named,https://trust.rippling.com,2026-12-24,,
+Rootly,Observability,Type II,https://rootly.com/security,2026-12-24,,
+Salesforce,CRM,,,,https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf,no number
+Sanity,Website,Type II,https://www.sanity.io/security,2026-12-24,https://www.sanity.io/legal/dpa,no number
+Secureframe,Security,Type II,https://trust.secureframe.com,2026-12-24,https://secureframe.com/dpa,no number
+Sentry,Observability,Type II,https://sentry.io/trust/,2026-09-28,https://sentry.io/legal/dpa/,no number
+Shopify,Payments,Type II,https://www.shopify.com/security,2026-12-24,https://www.shopify.com/legal/dpa,no number
+Slack,Collaboration,Type II,https://slack.com/trust/compliance,2026-09-28,https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf,no number
+Smartsheet,Collaboration,type not named,https://www.smartsheet.com/trust,2026-12-24,https://www.smartsheet.com/legal/DPA,72 hours
+Snowflake,Database,Type II,https://trust.snowflake.com/,2026-12-01,,
+Snyk,Security,Type II,https://trust.snyk.io,2026-12-24,,
+Sourcegraph,Code,type not named,https://sourcegraph.com/security,2026-12-24,https://sourcegraph.com/terms/dpa,72 hours
+Squarespace,Website,,,,https://www.squarespace.com/dpa,no number
+Statsig,Analytics,Type II,https://trust.amplitude.com/?product_id=25a85de2-f369-4ee0-bd69-5fb5912f39ae,2026-12-24,,
+Stripe,Payments,Type II,https://docs.stripe.com/security,2026-09-28,https://stripe.com/legal/dpa,48 hours
+Supabase,Database,Type II,https://supabase.com/docs/guides/security/soc-2-compliance,2026-09-28,https://supabase.com/legal/customer-resources/data-processing-addendum,48 hours
+Superhuman (Coda),Collaboration,Type II,https://coda.io/trust/security,2026-12-24,https://superhuman.com/legal/dpa,no number
+SurveyMonkey,Forms,Type II,https://trust.surveymonkey.com,2026-12-24,https://www.surveymonkey.com/mp/legal/data-processing-agreement/,no number
+Tailscale,Network,Type II,https://tailscale.com/security,2026-12-24,https://tailscale.com/dpa,72 hours
+Together AI,AI,Type II,https://trust.together.ai,2026-12-24,,
+Trigger.dev,Code,Type II,https://trigger.dev/security,2026-12-24,,
+Twilio,Communications,type not named,https://www.twilio.com/en-us/trust-center,2026-09-28,https://www.twilio.com/en-us/legal/data-protection-addendum,no number
+Typeform,Forms,Type II,https://trust.typeform.com,2026-12-24,https://www.typeform.com/legal/data-processing-agreement,no number
+Upstash,Database,Type II,https://upstash.com/docs/common/help/compliance,2026-12-24,https://upstash.com/static/trust/dpa.pdf,no number
+Vanta,Security,Type II,https://www.vanta.com/company/security,2026-12-24,https://www.vanta.com/legal/dpa,no number
+Vercel,Hosting,Type II,https://security.vercel.com/,2026-09-28,https://vercel.com/legal/dpa,no number
+Webflow,Website,Type II,https://webflow.com/security,2026-12-24,https://webflow.com/legal/dpa,no number
+Wix,Website,Type II,https://www.wix.com/trust-center/security,2026-12-24,https://www.wix.com/about/privacy-dpa-users,no number
+WorkOS,Identity,Type II,https://workos.com/security,2026-12-24,https://workos.com/legal/data-processing-addendum,no number
+Xero,Finance,type not named,https://www.xero.com/us/security/,2026-12-24,,
+Zapier,Automation,Type II,https://zapier.com/security-compliance,2026-12-24,https://zapier.com/legal/data-processing-addendum,48 hours
+Zendesk,Support,Type II,https://www.zendesk.com/trust-center/,2026-12-24,,
+Zoom,Communications,Type II,https://trust.zoom.com/,2026-12-01,https://explore.zoom.us/docs/doc/Zoom_GLOBAL_DPA.pdf,no number
